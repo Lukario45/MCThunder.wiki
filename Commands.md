@@ -42,10 +42,15 @@ You need your class to extend Command
 Your constructing method is the method that sets everything for the command, there are six different pieces of information your command will need.
 
 First argument is the commands name, all lower case
+
 Second argument is for any alias for a command
+
 Thrid argument is what the description for the command is, this will be shown in /help
+
 Fourth argument is what is shown in help for the actual command, also shows when someone does not give enough   arguments for the command
+
 Fifth argument is for rankmanager, this is an integer that is between -9999 and 9999 *Even if the server user does not use the default MCThunder rankmanager this MUST be set*
+
 Sixth argument is the permission node
 
 Example:
@@ -68,6 +73,24 @@ You will need an execute method.
        }
 
 This should return false if the command user does not give enough args 
+
+### Executing the command
+
+The default Rank Manager will check for all of the permissions needed.
+
+The arguments of the command do not include the command itself.
+
+You must check the amount of arguments yourself, this is a simple task.
+
+If your command requires 1 argument, check if it is equal to 0 and return false
+
+    if (args.length == 0)
+          return false;
+
+For broadcast we will need all of the arguments to combine and send as a message to the entire server, we will need to use a StringBuilder
+
+
+
 
 
 
